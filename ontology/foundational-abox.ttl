@@ -1,0 +1,80 @@
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/iri#foundational-abox> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/iri#> , <http://purl.org/nemo/gufo#> ;
+    dc:title "gUFO-RFC 3987 spine examples"@en ;
+    rdfs:comment """
+        Phase 1 A-box. One URI individual, one IRI whose characters leave
+        US-ASCII, the grammar this publication defines, and the cited
+        publications. Citation individuals are markup:ReferencedPublication.
+        RFC 3986 is the imported ontology, not a second publication class.
+        This module does not declare a URI class and does not declare a
+        LEIRI class.
+    """@en .
+
+iri:rfc3987 a markup:NormativePublication , markup:HostSpecification ;
+    rdfs:label "RFC 3987"@en ;
+    rdfs:comment "January 2005. The host publication of the IRI syntax. The modeled edition is this same document."@en ;
+    markup:defines iri:genericIriSyntax .
+
+iri:genericIriSyntax a iri:IriSyntax ;
+    rdfs:label "IRI syntax"@en ;
+    rdfs:comment "The one rule-set RFC 3987 defines. An abstract individual of the IRI syntax, and therefore a formal language. It is not the URI rule-set."@en .
+
+# Typed only as uri:URI. The subclass axiom entails iri:IRI.
+iri:sampleUri a uri:URI ;
+    rdfs:label "sample URI"@en ;
+    rdfs:comment "An individual of the imported URI class. An abstract identifier. Not a second URI class."@en .
+
+iri:sampleBeyond a iri:IriBeyondUsAscii ;
+    rdfs:label "sample IRI beyond US-ASCII"@en ;
+    rdfs:comment "An IRI whose character sequence contains a character outside US-ASCII. Not a URI."@en .
+
+iri:rfc2234 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2234"@en ;
+    rdfs:comment "Cited edition: ABNF, November 1997. No ontology models that edition. Not an import of https://hiltonroscoe.com/ns/gufo/abnf#, which tracks RFC 5234."@en .
+
+iri:rfc3629 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3629"@en ;
+    rdfs:comment "Cited edition: UTF-8, STD 63, November 2003. No ontology models that edition. Not an import of https://hiltonroscoe.com/ns/gufo/utf8#."@en .
+
+iri:rfc3490 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3490"@en ;
+    rdfs:comment "Cited edition: IDNA, March 2003. No ontology models that edition. The domain-name operation is not a class here."@en .
+
+iri:rfc3491 a markup:ReferencedPublication ;
+    rdfs:label "RFC 3491"@en ;
+    rdfs:comment "Cited edition: Nameprep, March 2003. No ontology models that edition. Citation only."@en .
+
+iri:rfc2119 a markup:ReferencedPublication ;
+    rdfs:label "RFC 2119"@en ;
+    rdfs:comment "Cited edition: requirement keywords, March 1997. Citation only. No keyword classes."@en .
+
+iri:ansiX34 a markup:ReferencedPublication ;
+    rdfs:label "ANSI X3.4-1986"@en ;
+    rdfs:comment "Cited edition: 7-bit ASCII, 1986. No local text and no ontology. Citation only."@en .
+
+iri:iso10646 a markup:ReferencedPublication ;
+    rdfs:label "ISO/IEC 10646:2003"@en ;
+    rdfs:comment "Cited edition: December 2003. No local text. The character-code chart is not axiomatized here. Citation only."@en .
+
+iri:unicode401 a markup:ReferencedPublication ;
+    rdfs:label "Unicode 4.0.1"@en ;
+    rdfs:comment "Cited edition: Unicode 4.0 as amended by Unicode 4.0.1, March 2004. No local text. Citation only."@en .
+
+iri:uax9 a markup:ReferencedPublication ;
+    rdfs:label "UAX #9"@en ;
+    rdfs:comment "Cited edition: Unicode Standard Annex #9, the bidirectional algorithm, March 2004, tr9-13. No local text. The rendering algorithm is not a class in this phase."@en .
+
+iri:uax15 a markup:ReferencedPublication ;
+    rdfs:label "UAX #15"@en ;
+    rdfs:comment "Cited edition: Unicode Standard Annex #15, April 2003, tr15-23. No local text. Not an import of https://hiltonroscoe.com/ns/gufo/uax15#. The normalization algorithm is not a class in this phase."@en .
+
+iri:leiriNote a markup:ReferencedPublication ;
+    rdfs:label "Legacy extended IRIs"@en ;
+    rdfs:comment "W3C Note, 3 November 2008. Citation only. The note is not the tracked edition. This ontology does not axiomatize a second language and does not declare a LEIRI class."@en .

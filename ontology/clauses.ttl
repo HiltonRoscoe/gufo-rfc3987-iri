@@ -1,0 +1,34 @@
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/iri#clauses> a owl:Ontology ;
+    dc:title "gUFO-RFC 3987 clause manifest"@en ;
+    rdfs:comment "Phase 1 leaves only. Numbers and headings. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology. Other sections of the pinned edition are not claimed in this phase."@en .
+
+iri:Clause-1-1 a cov:Clause ;
+    cov:clauseNumber "1.1" ; cov:clauseTitle "Overview and Motivation"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "1.1 Overview and Motivation"@en .
+
+iri:Clause-2-1 a cov:Clause ;
+    cov:clauseNumber "2.1" ; cov:clauseTitle "Summary of IRI Syntax"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.1 Summary of IRI Syntax"@en .
+
+iri:Clause-2-2 a cov:Clause ;
+    cov:clauseNumber "2.2" ; cov:clauseTitle "ABNF for IRI References and IRIs"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "2.2 ABNF for IRI References and IRIs"@en .
+
+iri:Clause-3-1 a cov:Clause ;
+    cov:clauseNumber "3.1" ; cov:clauseTitle "Mapping of IRIs to URIs"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.1 Mapping of IRIs to URIs"@en .
+
+iri:Clause-3-2 a cov:Clause ;
+    cov:clauseNumber "3.2" ; cov:clauseTitle "Converting URIs to IRIs"@en ;
+    cov:isNormative true ; cov:owningPhase "P1" ; cov:isLeaf true ;
+    rdfs:label "3.2 Converting URIs to IRIs"@en .

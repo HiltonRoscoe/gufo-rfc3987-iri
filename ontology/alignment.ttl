@@ -1,0 +1,24 @@
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The only module that states markup:alignsWith. It does not declare the property.
+<https://hiltonroscoe.com/ns/gufo/iri#alignment> a owl:Ontology ;
+    owl:imports <https://hiltonroscoe.com/ns/gufo/iri#> ;
+    dc:title "gUFO-RFC 3987 grammar alignment"@en ;
+    rdfs:comment """
+        Alignment module. Editions match: RFC 3987 cites RFC 3986, STD 66,
+        January 2005, which is the modeled edition of
+        https://hiltonroscoe.com/ns/gufo/uri#.
+        This URI axiom is false of iri:IriSyntax: unreserved characters are
+        only the ASCII repertoire. The IRI rule-set adds ucschar.
+        Related, different identity. Not a subclass.
+        The property is https://hiltonroscoe.com/ns/gufo/markup#alignsWith,
+        declared in the markup ontology. This module does not declare it
+        and does not declare a class.
+    """@en .
+
+iri:IriSyntax markup:alignsWith uri:UriSyntax .
