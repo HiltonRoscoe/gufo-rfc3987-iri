@@ -1,0 +1,144 @@
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+@prefix cq: <https://hiltonroscoe.com/ns/gufo/cq#> .
+@prefix markup: <https://hiltonroscoe.com/ns/gufo/markup#> .
+@prefix gufo: <http://purl.org/nemo/gufo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+# The gate executes this file. A negative is cq:form inconsistency or disjoint.
+# A negative entailment, including an expected count of 0, fails the gate.
+<https://hiltonroscoe.com/ns/gufo/iri#foundational-cq> a owl:Ontology ;
+    dc:title "gUFO-RFC 3987 Phase 1 competency questions"@en ;
+    rdfs:comment "The spine imports gUFO, markup, and the URI ontology. A URI individual is an IRI. An IRI with a character outside US-ASCII is disjoint from a URI. The IRI grammar aligns with the URI grammar and is not a subclass of it."@en .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-imports-gufo> a cq:Question ;
+    cq:id "imports-gufo" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/iri#> owl:imports <http://purl.org/nemo/gufo#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-imports-markup> a cq:Question ;
+    cq:id "imports-markup" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/iri#> owl:imports <https://hiltonroscoe.com/ns/gufo/markup#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-imports-uri> a cq:Question ;
+    cq:id "imports-uri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX owl: <http://www.w3.org/2002/07/owl#>
+        ASK { <https://hiltonroscoe.com/ns/gufo/iri#> owl:imports <https://hiltonroscoe.com/ns/gufo/uri#> }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-uri-is-an-iri> a cq:Question ;
+    cq:id "uri-is-an-iri" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        ASK { iri:sampleUri a iri:IRI }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-iri-is-abstract-individual> a cq:Question ;
+    cq:id "iri-is-abstract-individual" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX gufo: <http://purl.org/nemo/gufo#>
+        ASK { iri:sampleBeyond a gufo:AbstractIndividual }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-grammar-is-formal-language> a cq:Question ;
+    cq:id "grammar-is-formal-language" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { iri:genericIriSyntax a markup:FormalLanguage }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-grammar-aligns-with-uri-syntax> a cq:Question ;
+    cq:id "grammar-aligns-with-uri-syntax" ;
+    cq:polarity "positive" ;
+    cq:form "entailment" ;
+    cq:expectedCount 1 ;
+    cq:sparql """
+        PREFIX iri: <https://hiltonroscoe.com/ns/gufo/iri#>
+        PREFIX uri: <https://hiltonroscoe.com/ns/gufo/uri#>
+        PREFIX markup: <https://hiltonroscoe.com/ns/gufo/markup#>
+        ASK { iri:IriSyntax markup:alignsWith uri:UriSyntax }
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-iri-disjoint-from-syntax> a cq:Question ;
+    cq:id "iri-disjoint-from-syntax" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left iri:IRI ;
+    cq:right iri:IriSyntax .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-beyond-ascii-disjoint-from-uri> a cq:Question ;
+    cq:id "beyond-ascii-disjoint-from-uri" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left iri:IriBeyondUsAscii ;
+    cq:right uri:URI .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-syntax-disjoint-from-uri-syntax> a cq:Question ;
+    cq:id "syntax-disjoint-from-uri-syntax" ;
+    cq:polarity "negative" ;
+    cq:form "disjoint" ;
+    cq:left iri:IriSyntax ;
+    cq:right uri:UriSyntax .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-iri-is-not-a-subclass-of-uri> a cq:Question ;
+    cq:id "iri-is-not-a-subclass-of-uri" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        iri:IRI rdfs:subClassOf uri:URI .
+        iri:beyondProbe a iri:IriBeyondUsAscii .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-syntax-is-not-a-uri-grammar> a cq:Question ;
+    cq:id "syntax-is-not-a-uri-grammar" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+        iri:IriSyntax rdfs:subClassOf uri:UriSyntax .
+        iri:syntaxProbe a iri:IriSyntax .
+        """ .
+
+<https://hiltonroscoe.com/ns/gufo/iri#cq-uri-is-not-an-object> a cq:Question ;
+    cq:id "uri-is-not-an-object" ;
+    cq:polarity "negative" ;
+    cq:form "inconsistency" ;
+    cq:probe """
+        @prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+        @prefix uri: <https://hiltonroscoe.com/ns/gufo/uri#> .
+        @prefix gufo: <http://purl.org/nemo/gufo#> .
+        iri:objectProbe a uri:URI , gufo:Object .
+        """ .

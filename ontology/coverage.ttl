@@ -1,0 +1,34 @@
+@prefix iri: <https://hiltonroscoe.com/ns/gufo/iri#> .
+@prefix cov: <https://hiltonroscoe.com/ns/gufo/coverage#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+
+<https://hiltonroscoe.com/ns/gufo/iri#coverage> a owl:Ontology ;
+    dc:title "gUFO-RFC 3987 clause coverage"@en ;
+    rdfs:comment "One registry entry per Phase 1 leaf. Terms are https://hiltonroscoe.com/ns/gufo/coverage#. Not part of the reasoned ontology."@en .
+
+iri:Coverage-1-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "1.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy iri:IRI .
+
+iri:Coverage-2-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.1" ;
+    cov:status "encoded" ;
+    cov:addressedBy iri:IRI , iri:IriBeyondUsAscii .
+
+iri:Coverage-2-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "2.2" ;
+    cov:status "encoded" ;
+    cov:addressedBy iri:IriSyntax .
+
+iri:Coverage-3-1 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.1" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The two-step mapping from an IRI character sequence to a URI, including UTF-8 percent-encoding of ucschar and iprivate, is a character-level transduction. OWL 2 DL cannot state that transduction. The identity case of that mapping, that a URI is left unchanged and is an IRI, is the subclass axiom on iri:IRI."@en .
+
+iri:Coverage-3-2 a cov:ClauseCoverage ;
+    cov:clauseNumber "3.2" ;
+    cov:status "recorded" ;
+    cov:nonAxiomatizationRationale "The procedure that recovers an IRI from a URI by decoding percent-encoded UTF-8 octets, and that refuses every other character encoding, is a character-level transduction. OWL 2 DL cannot state that transduction."@en .
