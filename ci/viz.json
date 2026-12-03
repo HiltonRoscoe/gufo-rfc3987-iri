@@ -1,0 +1,7 @@
+{
+  "title": "gufo-rfc3987-iri",
+  "modules": {
+    "foundational": "foundational.ttl",
+    "alignment": "alignment.ttl"
+  }
+}
